@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Übung 08: fetch mit then</title>
+    <link rel="stylesheet" href="../basis.css">
+    <script src="../check.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="geladen">
+<header>
+    <h1>Katzenauffangstation Moosberg</h1>
+</header>
+<main>
+    <p>
+        <button id="laden">Katzen laden</button>
+        <button id="laden-kaputt" class="sekundaer">Falsche Datei laden</button>
+    </p>
+    <p id="status" class="hinweis">Noch nichts geladen.</p>
+
+    <section>
+        <h2>Alle Katzen</h2>
+        <ul id="katzenliste"></ul>
+        <p id="anzahl"></p>
+    </section>
+
+    <section>
+        <h2>Reserviert</h2>
+        <ul id="reserviert"></ul>
+    </section>
+
+    <section>
+        <h2>Älteste Katze</h2>
+        <p id="aelteste"></p>
+    </section>
+</main>
+<footer>
+    <p>© 2026 Katzenauffangstation Moosberg</p>
+</footer>
+</body>
+</html>

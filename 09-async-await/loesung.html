@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Übung 09: async/await, Lösung</title>
+    <link rel="stylesheet" href="../basis.css">
+    <script src="../check.js" defer></script>
+    <script src="loesung.js" defer></script>
+</head>
+<body class="geladen">
+<header>
+    <h1>Katzenauffangstation Moosberg</h1>
+</header>
+<main>
+    <p>
+        <button id="laden">Katzen laden</button>
+        <button id="laden-kaputt" class="sekundaer">Falsche Datei laden</button>
+        <button id="laden-alles" class="sekundaer">Statistik laden</button>
+    </p>
+    <p><span id="spinner" class="spinner" hidden></span> <span id="status" aria-live="polite">Bereit.</span></p>
+
+    <section>
+        <h2>Katzen</h2>
+        <ul id="katzenliste"></ul>
+        <p id="zuletzt" class="hinweis"></p>
+    </section>
+
+    <section>
+        <h2>Statistik</h2>
+        <p id="statistik"></p>
+    </section>
+</main>
+<footer>
+    <p>© 2026 Katzenauffangstation Moosberg</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Übung 07: Event-Delegation</title>
+    <link rel="stylesheet" href="../basis.css">
+    <script src="../check.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="geladen">
+<header>
+    <h1>Katzenauffangstation Moosberg</h1>
+    <nav id="menu">
+        <ul>
+            <li><a href="start.html" data-seite="Start">Start</a></li>
+            <li><a href="katzen.html" data-seite="Katzen">Katzen</a></li>
+            <li><a href="spenden.html" data-seite="Spenden">Spenden</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <p class="hinweis">Aktuelle Seite: <span id="seite">Start</span></p>
+
+    <section>
+        <h2>Katzen (<span id="anzahl">3</span>)</h2>
+        <ul id="katzenliste">
+            <li data-name="Mira">Mira <button data-aktion="favorit" title="Favorit">★</button> <button data-aktion="entfernen" class="sekundaer">Entfernen</button></li>
+            <li data-name="Felix">Felix <button data-aktion="favorit" title="Favorit">★</button> <button data-aktion="entfernen" class="sekundaer">Entfernen</button></li>
+            <li data-name="Luna">Luna <button data-aktion="favorit" title="Favorit">★</button> <button data-aktion="entfernen" class="sekundaer">Entfernen</button></li>
+        </ul>
+        <p><button id="neu">Katze hinzufügen</button></p>
+    </section>
+
+    <section>
+        <h2>Bubbling beobachten</h2>
+        <div id="aussen" class="box info">Aussen
+            <div id="innen" class="box">Innen
+                <button id="stopp" class="sekundaer">Stopp</button>
+            </div>
+        </div>
+        <ol id="protokoll"></ol>
+    </section>
+</main>
+<footer>
+    <p>© 2026 Katzenauffangstation Moosberg</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbeitsblatt JavaScript DOM und Ajax: zehn Übungen im Prüfungsformat</title>
+  <style>
+    :root {
+      --bg: #fbfaf7; --flaeche: #ffffff; --text: #1f2937; --schwach: #6b7280;
+      --akzent: #2f5d3a; --akzent2: #c2410c; --rahmen: #e5e7eb; --code-bg: #f3f4f6; --ok: #15803d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827; --flaeche: #1f2937; --text: #e5e7eb; --schwach: #9ca3af;
+        --akzent: #86efac; --akzent2: #fdba74; --rahmen: #374151; --code-bg: #0f172a; --ok: #4ade80;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 1rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; background: var(--bg); color: var(--text); }
+    .blatt { max-width: 56rem; margin: 0 auto; }
+    h1 { font-size: 1.8rem; margin: 0 0 0.25rem; }
+    .untertitel { color: var(--schwach); margin: 0 0 1.5rem; }
+    h2 { font-size: 1.3rem; margin: 3rem 0 1rem; padding-bottom: 0.25rem; border-bottom: 2px solid var(--akzent); display: flex; align-items: center; gap: 0.6rem; }
+    h2 input { width: 1.2rem; height: 1.2rem; margin: 0; }
+    h2 .zeit { margin-left: auto; font-size: 0.8rem; font-weight: 400; color: var(--schwach); }
+    h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }
+    .kasten { background: var(--flaeche); border: 1px solid var(--rahmen); border-radius: 0.75rem; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    .kasten.aufgabe { border-left: 5px solid var(--akzent); }
+    .erledigt .kasten.aufgabe { border-left-color: var(--ok); opacity: 0.85; }
+    .lernziel { color: var(--schwach); font-size: 0.9rem; margin: 0 0 0.75rem; }
+    ol, ul { padding-left: 1.3rem; }
+    li { margin: 0.3rem 0; }
+    code { background: var(--code-bg); padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.9em; }
+    pre { background: var(--code-bg); padding: 0.75rem 1rem; border-radius: 0.4rem; overflow-x: auto; font-size: 0.85rem; }
+    pre code { background: none; padding: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.75rem 0 0; }
+    .links a { display: inline-block; padding: 0.4rem 0.9rem; border: 1px solid var(--akzent); border-radius: 0.4rem; color: var(--akzent); text-decoration: none; font-size: 0.9rem; }
+    .links a.loesung { border-color: var(--rahmen); color: var(--schwach); }
+    .erwartungen { font-size: 0.9rem; columns: 2; column-gap: 2rem; margin: 0.25rem 0 0; }
+    .erwartungen li { break-inside: avoid; margin: 0.15rem 0; }
+    @media (max-width: 40rem) { .erwartungen { columns: 1; } }
+    details { margin-top: 0.75rem; }
+    summary { cursor: pointer; color: var(--akzent2); font-weight: 600; }
+    details p, details ul { margin: 0.5rem 0 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 0.5rem; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rahmen); }
+    th:last-child, td:last-child { text-align: right; white-space: nowrap; }
+    .stand { font-size: 0.85rem; color: var(--schwach); margin-top: 3rem; }
+  </style>
+</head>
+<body>
+<div class="blatt">
+  <header>
+    <h1>Arbeitsblatt JavaScript DOM und Ajax</h1>
+    <p class="untertitel">Zehn Übungen im Prüfungsformat des Moduls Web-Grundlagen, von querySelector bis zur Prüfungssimulation mit fetch</p>
+  </header>
+
+  <section class="kasten">
+    <h3 style="margin-top:0">So arbeitest du</h3>
+    <ol>
+      <li>Jede Übung hat einen Ordner mit <code>index.html</code> (darf nicht verändert werden), <code>script.js</code> (hier schreibst du, die Blöcke sind nummeriert), <code>loesung.js</code> und <code>loesung.html</code>.</li>
+      <li>Die Seiten laufen über den lokalen Server auf <code>http://localhost:8759/</code>. Die Übungen 08 bis 10 laden JSON per <code>fetch</code>, das geht über <code>file://</code> nicht. Start in PowerShell: <code>py -m http.server 8759 --directory "…\Uebung JavaScript DOM Ajax"</code>, im Claude-Browser über die Konfiguration <code>webg-js</code>.</li>
+      <li>Statt Zielbildern gibt es pro Übung eine Liste prüfbarer Erwartungen. <code>check.js</code> ist in jeder Seite eingebunden: Konsole öffnen (<kbd>F12</kbd>), <code>check()</code> eintippen. Du siehst jede Erwartung mit Haken oder Kreuz, die Punktzahl und die Zahl der Konsolenfehler. Die Prüfung klickt und tippt selbst, danach die Seite neu laden.</li>
+      <li>Die Vorgaben sind in Prosa gehalten, wie in der Prüfung. Methodennamen stehen nur als Stichwort in Klammern. Wenn du einen nicht weisst, schlag ihn im Vault oder im DOM-Cheatsheet nach, nicht in der Lösung.</li>
+      <li>Erst wenn du fertig bist oder das Zeitbudget abgelaufen ist, öffnest du <code>loesung.js</code>. Vergleiche Zeile für Zeile und notiere in <code>FRAGEN.md</code>, was du anders gemacht hast und ob es trotzdem richtig ist.</li>
+      <li>Nutze die DevTools: Elements zeigt das DOM live, die Konsole zeigt Fehler mit Zeilennummer, der Reiter Network zeigt bei fetch den Status 200 oder 404.</li>
+      <li>Zusatzübung nach jeder Lösung: Leere <code>script.js</code> und schreib die Übung ein zweites Mal aus dem Kopf, mit Timer.</li>
+    </ol>
+    <p>Die Haken bei den Titeln werden im Browser gespeichert. Texte und Namen sind so vorgegeben, dass du sie exakt übernehmen kannst, dann sind alle Erwartungen grün.</p>
+  </section>
+
+  <!-- 01 -->
+  <section id="u01">
+    <h2><input type="checkbox" data-id="u01"> Übung 01: Elemente finden <span class="zeit">15 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: document.querySelector und querySelectorAll, getElementById, NodeList und length, Attributselektor im Skript, closest, matches, children, textContent lesen und schreiben.</p>
+      <p>Die Seite hat unten einen Bereich «Ausgabe des Skripts» mit zehn leeren Feldern. Jeder Block schreibt sein Ergebnis per <code>textContent</code> in das passende Feld.</p>
+      <ol>
+        <li>Den Text der Hauptüberschrift <code>h1</code> nach <code>#aus-titel</code>.</li>
+        <li>Die Anzahl aller Katzenkarten <code>article.katze</code> nach <code>#aus-anzahl-katzen</code>.</li>
+        <li>Die Anzahl der Links in der Navigation nach <code>#aus-anzahl-links</code>.</li>
+        <li>Den Text des ersten Absatzes, der direkt in <code>main</code> liegt, nach <code>#aus-erster-absatz</code>.</li>
+        <li>Den Namen der letzten Katzenkarte (Text ihrer <code>h3</code>) nach <code>#aus-letzte-katze</code>.</li>
+        <li>Die Anzahl der Karten mit <code>data-status="reserviert"</code> nach <code>#aus-anzahl-reserviert</code>, über einen Attributselektor.</li>
+        <li>Vom Button <code>#spende-button</code> aus die umgebende <code>section</code> finden (closest) und den Text ihrer <code>h2</code> nach <code>#aus-sektion-button</code>.</li>
+        <li>Die Anzahl der Datenzeilen der Tabelle, ohne Kopfzeile, nach <code>#aus-anzahl-zeilen</code>.</li>
+        <li>Ob <code>#hinweis</code> die Klasse <code>wichtig</code> trägt (matches): «ja» oder «nein» nach <code>#aus-hinweis-wichtig</code>.</li>
+        <li>Den Text des zweiten Kindelements der Navigationsliste (children) nach <code>#aus-zweiter-menupunkt</code>.</li>
+      </ol>
+      <h3>Erwartungen von check()</h3>
+      <ul class="erwartungen">
+        <li>#aus-titel = Text der h1</li>
+        <li>#aus-anzahl-katzen = 4</li>
+        <li>#aus-anzahl-links = 4</li>
+        <li>#aus-erster-absatz = erster Absatz in main</li>
+        <li>#aus-letzte-katze = Oskar</li>
+        <li>#aus-anzahl-reserviert = 2</li>
+        <li>#aus-sektion-button = Spenden</li>
+        <li>#aus-anzahl-zeilen = 4</li>
+        <li>#aus-hinweis-wichtig = ja</li>
+        <li>#aus-zweiter-menupunkt = Katzen</li>
+      </ul>
+      <details>
+        <summary>Denkfrage: Was unterscheidet <code>querySelectorAll(".katze")</code> von <code>getElementsByClassName("katze")</code>, wenn später eine Karte entfernt wird?</summary>
+        <p><code>querySelectorAll</code> liefert eine statische NodeList, eine Momentaufnahme. Wird eine Karte entfernt, steht sie dort weiterhin drin, <code>length</code> bleibt 4. <code>getElementsByClassName</code> liefert eine lebendige HTMLCollection, die sich mit dem DOM ändert, <code>length</code> wird 3. Lebendige Collections sind in Schleifen gefährlich, wenn die Schleife selbst Elemente entfernt, weil die Indizes verrutschen. Darum im Modul <code>querySelectorAll</code> mit <code>for..of</code>.</p>
+      </details>
+      <p class="links"><a href="01-elemente-finden/index.html">Übung öffnen</a><a class="loesung" href="01-elemente-finden/loesung.html">Lösung ansehen</a><a class="loesung" href="01-elemente-finden/loesung.js">loesung.js</a></p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section id="u02">
+    <h2><input type="checkbox" data-id="u02"> Übung 02: Text und Attribute ändern <span class="zeit">15 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: textContent gegen innerHTML, getAttribute und setAttribute, removeAttribute, dataset, Standardattribute als Properties (src, alt, href), Boolean-Properties hidden und disabled, document.title, value als Property gegen value als Attribut.</p>
+      <p>Die Seite zeigt ein Katzenprofil mit Platzhaltern. Das Skript füllt es für die Katze Mira.</p>
+      <ol>
+        <li><code>#name</code> bekommt den Text «Mira».</li>
+        <li><code>#beschreibung</code> bekommt das Markup «Mira ist eine &lt;strong&gt;ruhige&lt;/strong&gt; Wohnungskatze.», das <code>strong</code> muss als Element entstehen.</li>
+        <li><code>#alter</code>: Das Geburtsjahr steht in <code>data-geburtsjahr</code> von <code>#name</code>. Rechne das Alter aus dem aktuellen Jahr und schreib «3 Jahre» (Zahl berechnet, nicht getippt).</li>
+        <li><code>#foto</code>: Quelle <code>mira.svg</code>, Alternativtext «Mira, eine graue Katze», das Attribut <code>width</code> wird entfernt.</li>
+        <li><code>#tierschutz-link</code>: href <code>https://www.tierschutz.com</code>, target <code>_blank</code>, beide über setAttribute, Linktext «Tierschutz Schweiz».</li>
+        <li><code>#status</code>: <code>data-status</code> wird «reserviert» (über dataset), der Text «Reserviert».</li>
+        <li><code>#hinweis</code> wird versteckt, ohne CSS und ohne Klasse (hidden).</li>
+        <li><code>#spenden</code> wird deaktiviert (disabled) und heisst «Spenden zurzeit nicht möglich».</li>
+        <li>Der Dokumenttitel im Tab wird «Mira | Katzenauffangstation Moosberg».</li>
+        <li><code>#suche</code> bekommt den Wert «Mira», über die Property, nicht über das Attribut. Prüfe in den DevTools, dass das Attribut <code>value</code> weiterhin «Suchbegriff» ist.</li>
+      </ol>
+      <h3>Erwartungen von check()</h3>
+      <ul class="erwartungen">
+        <li>#name = Mira</li>
+        <li>#beschreibung enthält strong «ruhige»</li>
+        <li>#alter = aktuelles Jahr minus 2023 plus « Jahre»</li>
+        <li>#foto: src mira.svg, alt gesetzt, kein width</li>
+        <li>#tierschutz-link: href, target, Text</li>
+        <li>#status: data-status und Text</li>
+        <li>#hinweis.hidden = true</li>
+        <li>#spenden.disabled = true, Text geändert</li>
+        <li>document.title stimmt</li>
+        <li>#suche.value = Mira, getAttribute("value") = Suchbegriff</li>
+      </ul>
+      <details>
+        <summary>Denkfrage: Warum zeigt <code>getAttribute("value")</code> nach Block 10 immer noch «Suchbegriff»?</summary>
+        <p>Das Attribut <code>value</code> im HTML ist der Startwert. Die Property <code>value</code> ist der aktuelle Zustand des Feldes. Der Browser synchronisiert nur in eine Richtung: Ändert sich das Attribut, folgt die Property, solange niemand getippt hat. Ändert sich die Property, bleibt das Attribut stehen. Für den aktuellen Inhalt eines Feldes darum immer <code>input.value</code> lesen, nie <code>getAttribute</code>. Bei <code>href</code> ist es ähnlich: <code>a.href</code> liefert die volle URL, <code>getAttribute("href")</code> den Rohtext aus dem HTML.</p>
+      </details>
+      <p class="links"><a href="02-text-attribute/index.html">Übung öffnen</a><a class="loesung" href="02-text-attribute/loesung.html">Lösung ansehen</a><a class="loesung" href="02-text-attribute/loesung.js">loesung.js</a></p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="u03">
+    <h2><input type="checkbox" data-id="u03"> Übung 03: Klassen schalten mit classList <span class="zeit">15 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: classList.add, remove, toggle, toggle mit zweitem Argument, replace, contains, className als Ganzes, style als Ausnahme, NodeList mit for..of durchlaufen.</p>
+      <p>Die Seite ist beim Laden abgedunkelt, weil <code>body</code> die Klasse <code>geladen</code> fehlt. Alle Klassen sind in <code>basis.css</code> definiert, du schaltest sie nur.</p>
+      <ol>
+        <li><code>body</code> bekommt die Klasse <code>geladen</code>.</li>
+        <li>Alle Karten <code>.karte</code> bekommen die Klasse <code>sichtbar</code> und verlieren die Klasse <code>neu</code>.</li>
+        <li><code>#karte-luna</code>: Die Klasse <code>reserviert</code> wird umgeschaltet, Luna ist wieder frei.</li>
+        <li><code>#karte-mira</code>: Die Klasse <code>favorit</code> wird umgeschaltet, Mira bekommt einen Stern.</li>
+        <li><code>#karte-felix</code>: Die Klasse <code>alt</code> wird durch <code>senior</code> ersetzt, in einem Aufruf.</li>
+        <li>Prüfe, ob <code>#karte-felix</code> die Klasse <code>kastriert</code> hat, und schreib «kastriert» oder «nicht kastriert» nach <code>#felix-info</code>.</li>
+        <li>Alle Merkmal-Punkte <code>.merkmale li</code> mit dem Text «Freigänger» bekommen die Klasse <code>aussen</code>.</li>
+        <li><code>#hinweis</code> bekommt auf einen Schlag genau die Klassen <code>box warnung</code>, die bisherigen verschwinden.</li>
+        <li><code>#spenden-balken</code> wird per Inline-Style 60 Prozent breit. Das ist die einzige Stelle, an der du <code>style</code> verwendest.</li>
+        <li><code>#banner</code>: Die Klasse <code>versteckt</code> ist nur dann gesetzt, wenn weniger als 3 Karten da sind. Verwende toggle mit zweitem Argument und zähle die Karten im Skript.</li>
+      </ol>
+      <h3>Erwartungen von check()</h3>
+      <ul class="erwartungen">
+        <li>body.geladen</li>
+        <li>alle .karte haben sichtbar, keine neu</li>
+        <li>#karte-luna ohne reserviert</li>
+        <li>#karte-mira mit favorit</li>
+        <li>#karte-felix mit senior, ohne alt</li>
+        <li>#felix-info = kastriert</li>
+        <li>genau 2 li.aussen, beide «Freigänger»</li>
+        <li>#hinweis.className = «box warnung»</li>
+        <li>#spenden-balken style.width = 60%</li>
+        <li>#banner ohne versteckt</li>
+      </ul>
+      <details>
+        <summary>Denkfrage: Warum Klassen schalten statt <code>element.style</code> setzen?</summary>
+        <p>CSS beschreibt das Aussehen, JavaScript schaltet nur den Zustand. Eine Klasse bündelt beliebig viele Eigenschaften und lässt sich mit <code>toggle</code> an- und abschalten, ein Inline-Style muss einzeln gesetzt und einzeln zurückgenommen werden. Inline-Styles haben zudem eine höhere Spezifität als jede Regel im Stylesheet und überdecken Media Queries und Hover-Regeln. <code>style</code> bleibt für berechnete Werte, die aus Daten stammen, wie die Breite eines Fortschrittsbalkens.</p>
+      </details>
+      <p class="links"><a href="03-klassen/index.html">Übung öffnen</a><a class="loesung" href="03-klassen/loesung.html">Lösung ansehen</a><a class="loesung" href="03-klassen/loesung.js">loesung.js</a></p>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="u04">
+    <h2><input type="checkbox" data-id="u04"> Übung 04: Events <span class="zeit">20 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: addEventListener mit benannter und anonymer Funktion, event.target und event.currentTarget, this, Events click, dblclick, input, keydown mit event.key, mouseenter, Option once, removeEventListener, event.type.</p>
+      <ol>
+        <li>Klick auf <code>#zaehler-plus</code> erhöht <code>#zaehler</code> um 1. Schreib dafür eine benannte Funktion <code>erhoehen</code>, du brauchst sie in Block 8 wieder.</li>
+        <li>Klick auf <code>#zaehler-minus</code> verringert <code>#zaehler</code> um 1, nie unter 0.</li>
+        <li>Bei jeder Eingabe in <code>#eingabe</code> erscheint der aktuelle Wert in <code>#vorschau</code>.</li>
+        <li>Enter in <code>#eingabe</code> gibt <code>#vorschau</code> die Klasse <code>bestaetigt</code>. Prüfe die Taste über <code>event.key</code>.</li>
+        <li>Klick auf eine Karte <code>.karte</code> schaltet bei genau dieser Karte die Klasse <code>ausgewaehlt</code> um, auch wenn der Klick die <code>h3</code> darin trifft. Ein Listener pro Karte.</li>
+        <li>Klick auf <code>#farbe</code> schaltet am <code>body</code> die Klasse <code>dunkel</code> um.</li>
+        <li>Klick auf <code>#einmal</code> erhöht <code>#einmal-zaehler</code>, aber nur beim ersten Klick. Löse das über eine Option beim Registrieren, nicht über eine Variable.</li>
+        <li>Klick auf <code>#stopp</code> entfernt den Listener aus Block 1. Danach bewirkt +1 nichts mehr, −1 funktioniert weiter.</li>
+        <li>Eine Funktion <code>protokolliere(event)</code> hängt an <code>#protokoll</code> ein <code>li</code> mit dem Eventtyp an. Registriere dieselbe Funktion auf <code>#log-button</code> für <code>click</code> und für <code>mouseenter</code>.</li>
+        <li>Doppelklick auf <code>#doppel</code> setzt dessen Text auf «Doppelklick erkannt».</li>
+      </ol>
+      <h3>Erwartungen von check()</h3>
+      <ul class="erwartungen">
+        <li>2 × +1 ergibt 2</li>
+        <li>danach 3 × −1 ergibt 0</li>
+        <li>Eingabe «Mira» steht in #vorschau</li>
+        <li>Enter setzt bestaetigt</li>
+        <li>Klick auf h3 der zweiten Karte wählt nur diese</li>
+        <li>#farbe schaltet dunkel ein und aus</li>
+        <li>3 × #einmal ergibt 1</li>
+        <li>nach #stopp bleibt +1 wirkungslos</li>
+        <li>#protokoll: click, mouseenter</li>
+        <li>#doppel = Doppelklick erkannt</li>
+      </ul>
+      <details>
+        <summary>Denkfrage: Beim Klick auf die <code>h3</code> in einer Karte, was ist <code>event.target</code>, was <code>event.currentTarget</code>, was <code>this</code>?</summary>
+        <p><code>event.target</code> ist das tiefste Element, auf dem der Klick landete, hier die <code>h3</code>. <code>event.currentTarget</code> ist das Element, auf dem der Listener registriert ist, hier die Karte. <code>this</code> entspricht <code>currentTarget</code>, aber nur in einer mit <code>function</code> geschriebenen Funktion. Eine Arrow-Funktion hat kein eigenes <code>this</code>, dort muss <code>event.currentTarget</code> stehen. Wer in Block 5 <code>event.target.classList.toggle</code> schreibt, färbt die Überschrift statt der Karte.</p>
+      </details>
+      <p class="links"><a href="04-events/index.html">Übung öffnen</a><a class="loesung" href="04-events/loesung.html">Lösung ansehen</a><a class="loesung" href="04-events/loesung.js">loesung.js</a></p>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section id="u05">
+    <h2><input type="checkbox" data-id="u05"> Übung 05: Elemente erzeugen, einfügen, entfernen <span class="zeit">20 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: Array mit for..of durchlaufen, createElement, textContent, classList und dataset am neuen Element, append, prepend, before, after, remove, insertAdjacentHTML, DocumentFragment, Verschieben statt Klonen.</p>
+      <p>In <code>script.js</code> sind das Array <code>katzen</code> mit fünf Objekten (name, alter, status) und das Array <code>merkmale</code> vorgegeben.</p>
+      <ol>
+        <li>Für jede Katze entsteht ein <code>li</code> mit dem Text «Name, N Jahre», das an <code>#katzenliste</code> angehängt wird.</li>
+        <li>Jedes <code>li</code> bekommt die Klasse <code>katze</code> und das Attribut <code>data-status</code> mit dem Status der Katze.</li>
+        <li>Bei Status «reserviert» kommt zusätzlich ein <code>span.badge</code> mit Text «reserviert» ins <code>li</code>.</li>
+        <li>Alle <code>li</code> mit Status «vermittelt» werden wieder entfernt.</li>
+        <li><code>#anzahl</code> zeigt «N Katzen», N ist die Zahl der <code>li</code>, die jetzt in der Liste stehen, aus dem DOM gezählt.</li>
+        <li>Eine neue <code>h2</code> «Aktuelle Katzen» steht direkt vor der Liste, auf gleicher Ebene.</li>
+        <li>Ein neuer Absatz <code>p.hinweis</code> «Stand: heute aktualisiert» steht direkt nach der Liste, vor <code>#anzahl</code>.</li>
+        <li>In <code>#meldungen</code> wird am Ende der HTML-String <code>&lt;p class="ok"&gt;Liste geladen&lt;/p&gt;</code> eingefügt, ohne createElement.</li>
+        <li>Aus <code>merkmale</code> entstehen <code>li</code>-Elemente, die in einem DocumentFragment gesammelt und mit einem einzigen append an <code>#merkmale</code> gehängt werden.</li>
+        <li>Das letzte <code>li</code> der Katzenliste wandert an den Anfang, ohne Kopie und ohne zweites Element.</li>
+      </ol>
+      <h3>Erwartungen von check()</h3>
+      <ul class="erwartungen">
+        <li>4 li: Luna, Mira, Felix, Nala mit «, N Jahre»</li>
+        <li>jedes li: Klasse katze, data-status</li>
+        <li>nur Felix mit span.badge «reserviert»</li>
+        <li>kein li vermittelt, kein Simba</li>
+        <li>#anzahl = 4 Katzen</li>
+        <li>h2 «Aktuelle Katzen» direkt vor ul</li>
+        <li>p.hinweis direkt nach ul</li>
+        <li>#meldungen endet mit p.ok</li>
+        <li>#merkmale: 4 li in Reihenfolge</li>
+        <li>Luna vorne und nur einmal</li>
+      </ul>
+      <details>
+        <summary>Denkfrage: Warum zeigt <code>li.append("&lt;b&gt;Mira&lt;/b&gt;")</code> die spitzen Klammern an?</summary>
+        <p>Die Einfügemethoden append, prepend, before, after und replaceWith nehmen Knoten und Strings. Strings werden immer als Text eingefügt, nie als HTML. Das ist Absicht und macht sie sicher für Benutzereingaben und Serverdaten. HTML aus einem String parsen nur <code>innerHTML</code> und <code>insertAdjacentHTML</code>, und die gehören nur an Stellen, wo der String aus dem eigenen Code stammt. Block 8 ist so eine Stelle, Block 1 mit Daten aus einem Array ist keine.</p>
+      </details>
+      <p class="links"><a href="05-elemente-erzeugen/index.html">Übung öffnen</a><a class="loesung" href="05-elemente-erzeugen/loesung.html">Lösung ansehen</a><a class="loesung" href="05-elemente-erzeugen/loesung.js">loesung.js</a></p>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section id="u06">
+    <h2><input type="checkbox" data-id="u06"> Übung 06: Formular auslesen und validieren <span class="zeit">20 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: submit-Event und preventDefault, form.elements, value, trim, Number, checked, Radio-Gruppe über RadioNodeList, select.value, RegExp mit test, Fehlerliste im DOM, Klasse pro Feld, reset, input-Event mit value.length.</p>
+      <p>Das Formular <code>#anfrage</code> trägt <code>novalidate</code>, der Browser prüft nichts. Alle Regeln laufen in deinem Skript.</p>
+      <ol>
+        <li>Beim Absenden wird das Senden verhindert, die Seite lädt nicht neu.</li>
+        <li>Alle Werte werden über <code>form.elements</code> gelesen: Name (ohne Leerzeichen am Rand), E-Mail, Alter als Zahl, Wunschkatze, Wohnsituation aus der Radio-Gruppe, Bedingungen als Boolean.</li>
+        <li>Name kürzer als 2 Zeichen: Fehler «Name: mindestens 2 Zeichen».</li>
+        <li>E-Mail passt nicht auf <code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/</code>: Fehler «E-Mail: ungültige Adresse».</li>
+        <li>Alter leer, keine Zahl oder unter 18: Fehler «Alter: mindestens 18 Jahre».</li>
+        <li>Keine Wohnsituation gewählt: Fehler «Wohnsituation: bitte wählen».</li>
+        <li>Bedingungen nicht angehakt: Fehler «Bedingungen: bitte akzeptieren».</li>
+        <li>Alle Fehler stehen als <code>li</code> in <code>#fehler</code>, die Liste wird bei jedem Absenden zuerst geleert. Die Felder Name, E-Mail und Alter bekommen bei einem eigenen Fehler die Klasse <code>ungueltig</code>, sonst wird sie entfernt.</li>
+        <li>Ohne Fehler zeigt <code>#zusammenfassung</code> «NAME (ALTER) möchte KATZE adoptieren, Wohnsituation: WOHNEN.», <code>#fehler</code> bleibt leer und das Formular wird zurückgesetzt.</li>
+        <li>Bei jeder Eingabe in <code>#nachricht</code> zeigt <code>#anzahl-zeichen</code> «N / 200».</li>
+      </ol>
+      <h3>Erwartungen von check()</h3>
+      <ul class="erwartungen">
+        <li>submit wird mit preventDefault abgefangen</li>
+        <li>leeres Formular: 5 Fehler</li>
+        <li>Fehlertext Name</li>
+        <li>Fehlertext E-Mail</li>
+        <li>Fehlertext Alter</li>
+        <li>Fehlertexte Wohnsituation, Bedingungen</li>
+        <li>name, email, alter mit ungueltig</li>
+        <li>gültig: Zusammenfassung «Anna Muster (34) möchte Felix adoptieren, Wohnsituation: Haus mit Garten.»</li>
+        <li>dann Fehlerliste leer, Markierung weg, Felder zurückgesetzt</li>
+        <li>14 Zeichen in #nachricht: «14 / 200»</li>
+      </ul>
+      <details>
+        <summary>Denkfrage: Der Browser könnte mit <code>required</code> und <code>type="email"</code> selbst prüfen. Warum trotzdem ein Skript?</summary>
+        <p>Die Browserprüfung zeigt eine Blase in Browsersprache, die nicht gestaltbar ist und nur ein Feld aufs Mal meldet. Mit <code>novalidate</code> wird sie abgeschaltet, dann liefern <code>field.validity</code> und <code>form.checkValidity()</code> dieselben Regeln als Booleans, und das Skript entscheidet, wie die Meldung aussieht. Eigene Regeln wie der Vergleich zweier Felder gehen nur im Skript. Beides ist aber nur Komfort: Der Server prüft jede Eingabe nochmals, weil ein Skript im Browser abgeschaltet oder umgangen werden kann.</p>
+      </details>
+      <p class="links"><a href="06-formular/index.html">Übung öffnen</a><a class="loesung" href="06-formular/loesung.html">Lösung ansehen</a><a class="loesung" href="06-formular/loesung.js">loesung.js</a></p>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section id="u07">
+    <h2><input type="checkbox" data-id="u07"> Übung 07: Event-Delegation und Bubbling <span class="zeit">20 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: Bubbling vom Ziel nach oben, ein Listener für viele Kinder, event.target.closest, dataset zur Steuerung, Elemente mit Buttons erzeugen, stopPropagation, preventDefault bei Links, Schutz gegen Klicks neben dem Ziel.</p>
+      <ol>
+        <li>Genau ein Klick-Listener auf <code>#katzenliste</code>, keiner pro <code>li</code>. Im Listener wird über <code>event.target.closest("li")</code> das betroffene <code>li</code> gesucht.</li>
+        <li>Klick ins <code>li</code>, aber nicht auf einen Button, schaltet am <code>li</code> die Klasse <code>ausgewaehlt</code> um.</li>
+        <li>Klick auf den Button mit <code>data-aktion="favorit"</code> schaltet am <code>li</code> die Klasse <code>favorit</code> um. Die Auswahl aus Punkt 2 bleibt unverändert.</li>
+        <li>Klick auf den Button mit <code>data-aktion="entfernen"</code> entfernt das <code>li</code>.</li>
+        <li>Klick auf <code>#neu</code> hängt ein neues <code>li</code> an: <code>data-name</code> und Text «Katze N», N ist die bisherige Anzahl plus 1, mit denselben zwei Buttons wie die vorhandenen. Es muss ohne weiteren Listener funktionieren.</li>
+        <li>Eine Funktion <code>aktualisiereAnzahl</code> schreibt die Zahl der <code>li</code> nach <code>#anzahl</code>. Sie läuft nach jedem Entfernen und Hinzufügen.</li>
+        <li>Je ein Klick-Listener auf <code>#aussen</code> und <code>#innen</code> hängt ein <code>li</code> mit der eigenen id an <code>#protokoll</code>. Ein Klick auf Innen protokolliert so «innen», dann «aussen».</li>
+        <li>Klick auf <code>#stopp</code> protokolliert «stopp» und stoppt das Bubbling. Innen und Aussen bleiben still.</li>
+        <li>Ein Klick-Listener auf <code>#menu</code>: Klick auf einen Link verhindert das Laden der Seite und schreibt <code>data-seite</code> des Links nach <code>#seite</code>.</li>
+        <li>Ein Klick direkt auf die Liste, im Zwischenraum, verändert nichts und wirft keinen Fehler.</li>
+      </ol>
+      <h3>Erwartungen von check()</h3>
+      <ul class="erwartungen">
+        <li>Klick ins li wählt Mira aus</li>
+        <li>Favorit setzt favorit, Auswahl bleibt</li>
+        <li>Entfernen entfernt Mira</li>
+        <li>#neu erzeugt «Katze 3» mit 2 Buttons</li>
+        <li>#anzahl: 2 nach Entfernen, 3 nach Hinzufügen</li>
+        <li>das neue li reagiert auf Klick (Delegation)</li>
+        <li>#protokoll: innen, aussen</li>
+        <li>dann nur stopp</li>
+        <li>Menülink abgefangen, #seite = Katzen</li>
+        <li>Klick aufs ul: keine Änderung, kein Fehler</li>
+      </ul>
+      <details>
+        <summary>Denkfrage: Warum funktioniert der eine Listener auch für die neue Katze, ein Listener pro <code>li</code> aber nicht?</summary>
+        <p>Ein Klick auf ein <code>li</code> läuft nach dem Ziel durch alle Vorfahren nach oben, das ist Bubbling. Der Listener auf dem <code>ul</code> sieht darum jeden Klick in der Liste, egal wann das <code>li</code> entstanden ist. Listener pro <code>li</code> werden beim Erzeugen registriert, ein später eingefügtes <code>li</code> hat keinen. Delegation spart Speicher und hält den Code an einer Stelle. Nicht alle Events bubbeln: <code>focus</code> und <code>blur</code> nicht, dafür gibt es <code>focusin</code> und <code>focusout</code>. <code>mouseenter</code> bubbelt auch nicht, <code>mouseover</code> schon.</p>
+      </details>
+      <p class="links"><a href="07-delegation/index.html">Übung öffnen</a><a class="loesung" href="07-delegation/loesung.html">Lösung ansehen</a><a class="loesung" href="07-delegation/loesung.js">loesung.js</a></p>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section id="u08">
+    <h2><input type="checkbox" data-id="u08"> Übung 08: fetch mit JSON und then <span class="zeit">15 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: fetch in zwei Stufen, response.ok und response.status, throw in der Kette, response.json, then-Kette mit Rückgabewert, catch für alles, Darstellung getrennt vom Laden, Listen vor dem Füllen leeren, filter und Maximum.</p>
+      <p>Die Daten liegen in <code>katzen.json</code> im Übungsordner: ein Objekt mit <code>station</code>, <code>stand</code> und einem Array <code>katzen</code> mit je <code>id</code>, <code>name</code>, <code>alter</code>, <code>status</code> und <code>freigaenger</code>. Nur über den Server öffnen.</p>
+      <ol>
+        <li>Klick auf <code>#laden</code> ruft <code>ladeKatzen("katzen.json")</code>, Klick auf <code>#laden-kaputt</code> ruft <code>ladeKatzen("gibt-es-nicht.json")</code>.</li>
+        <li><code>ladeKatzen(url)</code> startet <code>fetch(url)</code>. Im ersten then wird <code>response.ok</code> geprüft. Falls nicht ok, wird ein Error mit Text «HTTP » und dem Status geworfen.</li>
+        <li>Das erste then gibt <code>response.json()</code> zurück, das zweite then ruft <code>zeigeKatzen(daten.katzen)</code>.</li>
+        <li>Im catch zeigt <code>#status</code> «Fehler beim Laden: » gefolgt von der Fehlermeldung.</li>
+        <li><code>zeigeKatzen(katzen)</code> leert zuerst <code>#katzenliste</code> und <code>#reserviert</code>, damit ein zweiter Klick keine Duplikate erzeugt.</li>
+        <li>Für jede Katze ein <code>li</code> «Name, N Jahre» in <code>#katzenliste</code>.</li>
+        <li><code>#anzahl</code> zeigt «N Katzen».</li>
+        <li>Für jede Katze mit Status «reserviert» ein <code>li</code> mit dem Namen in <code>#reserviert</code>.</li>
+        <li><code>#aelteste</code> zeigt «NAME mit N Jahren» für die Katze mit dem höchsten Alter.</li>
+        <li><code>#status</code> zeigt «Geladen: N Katzen».</li>
+      </ol>
+      <h3>Erwartungen von check()</h3>
+      <ul class="erwartungen">
+        <li>#laden füllt die Liste</li>
+        <li>6 li: Mira, 3 Jahre … Oskar, 9 Jahre</li>
+        <li>#anzahl = 6 Katzen</li>
+        <li>#reserviert: Felix, Oskar</li>
+        <li>#aelteste = Oskar mit 9 Jahren</li>
+        <li>#status = Geladen: 6 Katzen</li>
+        <li>zweiter Klick: weiterhin 6 und 2</li>
+        <li>#laden-kaputt landet im catch</li>
+        <li>#status = Fehler beim Laden: HTTP 404</li>
+        <li>Liste bleibt nach dem Fehler bestehen</li>
+      </ul>
+      <details>
+        <summary>Denkfrage: Was passiert bei einem 404, wenn <code>response.ok</code> nicht geprüft wird?</summary>
+        <p><code>fetch</code> lehnt das Promise nur ab, wenn gar keine Antwort kommt: Netz weg, Server unbekannt, CORS verweigert. Ein 404 oder 500 ist eine gültige Antwort, das Promise wird erfüllt und der Code läuft in den Erfolgspfad. Dort scheitert <code>response.json()</code> an der HTML-Fehlerseite des Servers mit einem SyntaxError, der zwar im catch landet, aber mit einer irreführenden Meldung über ein unerwartetes Zeichen. Die Prüfung <code>if (!response.ok) throw new Error("HTTP " + response.status)</code> macht aus dem HTTP-Fehler einen echten Fehler mit brauchbarer Meldung. Im Reiter Network der DevTools siehst du den Status der Anfrage.</p>
+      </details>
+      <p class="links"><a href="08-fetch-then/index.html">Übung öffnen</a><a class="loesung" href="08-fetch-then/loesung.html">Lösung ansehen</a><a class="loesung" href="08-fetch-then/loesung.js">loesung.js</a><a class="loesung" href="08-fetch-then/katzen.json">katzen.json</a></p>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section id="u09">
+    <h2><input type="checkbox" data-id="u09"> Übung 09: async/await mit try/catch und Ladezustand <span class="zeit">20 Minuten</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Lernziele: async function, await auf fetch und json, try, catch, finally, Ladezustand vor dem ersten await, TypeError als Signal für Netzfehler, Promise.all für parallele Anfragen, Array-Destructuring.</p>
+      <p>Daten: <code>katzen.json</code> wie in Übung 08 und <code>vermittlungen.json</code> mit einem Array <code>vermittlungen</code>. Nur über den Server öffnen.</p>
+      <ol>
+        <li><code>async function ladeKatzen(url)</code> mit try, catch und finally. Klick auf <code>#laden</code> ruft sie mit «katzen.json», Klick auf <code>#laden-kaputt</code> mit «gibt-es-nicht.json».</li>
+        <li>Vor dem ersten await: <code>#status</code> zeigt «Lade…», <code>#spinner</code> wird eingeblendet, <code>#laden</code> wird deaktiviert.</li>
+        <li>Im try: <code>await fetch(url)</code>, bei nicht ok ein Error «HTTP » plus Status.</li>
+        <li><code>await response.json()</code>, dann <code>#katzenliste</code> leeren und pro Katze ein <code>li</code> mit dem Namen anhängen.</li>
+        <li>Bei Erfolg: <code>#status</code> «Geladen: N Katzen», <code>#zuletzt</code> «Zuletzt geladen: » plus Uhrzeit aus <code>toLocaleTimeString</code>.</li>
+        <li>Im catch: Ist der Fehler ein <code>TypeError</code>, zeigt <code>#status</code> «Verbindungsfehler, bitte später erneut versuchen», sonst «Fehler: » plus Meldung.</li>
+        <li>Im finally: Spinner ausblenden, <code>#laden</code> wieder aktivieren. Egal ob Erfolg oder Fehler.</li>
+        <li><code>async function ladeStatistik()</code>: <code>katzen.json</code> und <code>vermittlungen.json</code> parallel mit <code>Promise.all</code> laden, beide als JSON lesen, <code>#statistik</code> zeigt «N Katzen, M Vermittlungen». Klick auf <code>#laden-alles</code> ruft sie auf.</li>
+      </ol>
+      <h3>Erwartungen von check()</h3>
+      <ul class="erwartungen">
+        <li>sofort nach Klick: #status = Lade…</li>
+        <li>sofort nach Klick: Spinner sichtbar, #laden disabled</li>
+        <li>6 Namen in der Liste</li>
+        <li>#status = Geladen: 6 Katzen</li>
+        <li>#zuletzt beginnt mit «Zuletzt geladen:»</li>
+        <li>nach Erfolg: Spinner weg, Button aktiv</li>
+        <li>#laden-kaputt: #status = Fehler: HTTP 404</li>
+        <li>nach Fehler: Spinner weg, Button aktiv</li>
+        <li>Netzfehler (fetch lehnt mit TypeError ab): Verbindungsfehler-Meldung</li>
+        <li>#statistik = 6 Katzen, 3 Vermittlungen</li>
+      </ul>
+      <details>
+        <summary>Denkfrage: Was passiert mit dem Spinner, wenn du ihn am Ende des try-Blocks ausblendest statt im finally?</summary>
+        <p>Im Erfolgsfall kein Unterschied. Im Fehlerfall springt die Ausführung beim throw oder beim abgelehnten await direkt in den catch, die Zeilen danach im try laufen nicht mehr, der Spinner dreht ewig und der Button bleibt gesperrt. <code>finally</code> läuft in jedem Fall, auch nach einem return im try. Dasselbe gilt für die then-Kette: <code>.finally()</code> ohne Argument ist der Ort für Aufräumarbeiten. Für die Prüfung in Block 9 simuliert <code>check()</code> den Netzfehler, indem es <code>fetch</code> kurz durch eine Funktion ersetzt, die mit TypeError ablehnt.</p>
+      </details>
+      <p class="links"><a href="09-async-await/index.html">Übung öffnen</a><a class="loesung" href="09-async-await/loesung.html">Lösung ansehen</a><a class="loesung" href="09-async-await/loesung.js">loesung.js</a></p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="u10">
+    <h2><input type="checkbox" data-id="u10"> Übung 10: Prüfungssimulation Books <span class="zeit">20 Minuten, Timer stellen</span></h2>
+    <div class="kasten aufgabe">
+      <p class="lernziel">Format wie die Ajax-Aufgabe des Moduls: gegeben ist das HTML, das nicht verändert werden darf, eine Datei <code>data.json</code> und eine leere <code>script.js</code>. Lies die Vorgaben zweimal, bevor du tippst. Nur über den Server öffnen.</p>
+      <p><strong>Vorgaben</strong></p>
+      <ul>
+        <li><code>data.json</code> enthält ein Objekt <code>library</code> mit <code>name</code> und einem Array <code>books</code>. Jedes Buch hat <code>title</code>, <code>author</code>, <code>year</code> und <code>isLoaned</code>.</li>
+        <li>Ein Klick auf den Button <code>#btnLoad</code> lädt die Datei per fetch und verarbeitet das JSON.</li>
+        <li>Die Titel aller ausgeliehenen Bücher erscheinen als Listenpunkte in <code>#booksLoaned</code>.</li>
+        <li>Die Namen aller Autorinnen und Autoren erscheinen als Listenpunkte in <code>#authors</code>, in der Reihenfolge der Datei.</li>
+        <li>Das älteste Erscheinungsjahr steht in <code>#oldestYear</code>.</li>
+        <li>Ein erneuter Klick zeigt die Daten erneut, ohne Duplikate.</li>
+        <li>Schlägt das Laden fehl, weil der Server einen Fehlerstatus liefert oder keine Verbindung besteht, steht in <code>#error</code> der Text «Es ist ein Verbindungsfehler aufgetreten». Gelingt ein späteres Laden, verschwindet die Meldung.</li>
+        <li>Daten werden als Text eingefügt, nicht als HTML.</li>
+      </ul>
+      <h3>Erwartungen von check()</h3>
+      <ul class="erwartungen">
+        <li>Load füllt die Listen</li>
+        <li>#booksLoaned: Katzen verstehen, Catwatching</li>
+        <li>#authors: 5 Namen in Dateireihenfolge</li>
+        <li>#oldestYear = 1986</li>
+        <li>zweiter Klick ohne Duplikate</li>
+        <li>HTTP 500: Fehlermeldung in #error</li>
+        <li>Netzfehler: dieselbe Meldung</li>
+        <li>erfolgreiches Laden löscht #error</li>
+      </ul>
+      <details>
+        <summary>Korrekturschlüssel, erst nach Ablauf der Zeit öffnen</summary>
+        <table>
+          <tr><th>Was</th><th>max. Punkte</th></tr>
+          <tr><td>Klick-Listener auf #btnLoad, fetch mit relativer URL data.json</td><td>1</td></tr>
+          <tr><td>Ausgeliehene Bücher gefiltert, Titel als li in #booksLoaned</td><td>2</td></tr>
+          <tr><td>Autorenliste vollständig und in Reihenfolge in #authors</td><td>2</td></tr>
+          <tr><td>Ältestes Jahr über Math.min oder Schleife in #oldestYear</td><td>1</td></tr>
+          <tr><td>Listen vor dem Füllen geleert, kein Duplikat bei erneutem Klick</td><td>1</td></tr>
+          <tr><td>response.ok geprüft, Fehlerstatus wird zum Fehler (throw)</td><td>1</td></tr>
+          <tr><td>catch zeigt die Meldung in #error, auch bei Netzfehler</td><td>1</td></tr>
+          <tr><td>Meldung wird bei erfolgreichem Laden geleert</td><td>1</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>10</strong></td></tr>
+        </table>
+        <p>Typische Abzüge: response.json() vergessen oder nicht zurückgegeben, 404 landet im Erfolgspfad, innerHTML += statt append, Listen nicht geleert, catch fehlt und die Konsole zeigt «Uncaught (in promise)», Daten über data.books statt data.library.books angesprochen.</p>
+      </details>
+      <p class="links"><a href="10-pruefungssimulation/index.html">Übung öffnen</a><a class="loesung" href="10-pruefungssimulation/loesung.html">Lösung ansehen</a><a class="loesung" href="10-pruefungssimulation/loesung.js">loesung.js</a><a class="loesung" href="10-pruefungssimulation/data.json">data.json</a></p>
+    </div>
+  </section>
+
+  <p class="stand">Stand 15.12.2026. Thema Katzenauffangstation Moosberg wie das WEBG-Projekt. Alle Musterlösungen sind mit <code>pruefe.py</code> headless in Chrome geprüft, je volle Punktzahl ohne Konsolenfehler.</p>
+</div>
+<script>
+  document.querySelectorAll('h2 input[type=checkbox]').forEach(function (box) {
+    var key = 'js-dom-ajax-' + box.dataset.id;
+    var section = box.closest('section');
+    if (localStorage.getItem(key) === '1') { box.checked = true; section.classList.add('erledigt'); }
+    box.addEventListener('change', function () {
+      localStorage.setItem(key, box.checked ? '1' : '0');
+      section.classList.toggle('erledigt', box.checked);
+    });
+  });
+</script>
+</body>
+</html>

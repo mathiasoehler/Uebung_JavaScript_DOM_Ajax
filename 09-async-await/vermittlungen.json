@@ -1,0 +1,7 @@
+{
+  "vermittlungen": [
+    { "katze": "Simba", "datum": "2026-11-02", "ort": "Chur" },
+    { "katze": "Pepper", "datum": "2026-10-18", "ort": "Landquart" },
+    { "katze": "Momo", "datum": "2026-09-30", "ort": "Davos" }
+  ]
+}

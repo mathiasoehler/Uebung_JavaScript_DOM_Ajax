@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Übung 01: Elemente finden</title>
+    <link rel="stylesheet" href="../basis.css">
+    <script src="../check.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="geladen">
+<header>
+    <h1>Katzenauffangstation Moosberg</h1>
+    <nav>
+        <ul>
+            <li><a href="#">Start</a></li>
+            <li><a href="#">Katzen</a></li>
+            <li><a href="#">Über uns</a></li>
+            <li><a href="#">Spenden</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <p class="intro">Wir vermitteln Katzen, die ein neues Zuhause suchen.</p>
+    <p id="hinweis" class="wichtig">Besuche sind nur nach Voranmeldung möglich.</p>
+
+    <section id="katzen">
+        <h2>Unsere Katzen</h2>
+        <div class="karten">
+            <article class="karte katze" data-status="frei"><h3>Mira</h3><p>3 Jahre, Wohnungskatze</p></article>
+            <article class="karte katze" data-status="reserviert"><h3>Felix</h3><p>7 Jahre, Freigänger</p></article>
+            <article class="karte katze" data-status="frei"><h3>Luna</h3><p>1 Jahr, verspielt</p></article>
+            <article class="karte katze" data-status="reserviert"><h3>Oskar</h3><p>9 Jahre, ruhig</p></article>
+        </div>
+    </section>
+
+    <section id="oeffnungszeiten">
+        <h2>Öffnungszeiten</h2>
+        <table>
+            <thead><tr><th>Tag</th><th>Zeit</th></tr></thead>
+            <tbody>
+                <tr><td>Montag</td><td>14 bis 17 Uhr</td></tr>
+                <tr><td>Mittwoch</td><td>14 bis 17 Uhr</td></tr>
+                <tr><td>Samstag</td><td>10 bis 16 Uhr</td></tr>
+                <tr><td>Sonntag</td><td>geschlossen</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="spenden">
+        <h2>Spenden</h2>
+        <p>Jeder Franken hilft bei Futter und Tierarzt.</p>
+        <button id="spende-button">Jetzt spenden</button>
+    </section>
+
+    <section id="ausgabe" class="ausgabe">
+        <h2>Ausgabe des Skripts</h2>
+        <dl>
+            <dt>1. Text der Hauptüberschrift</dt><dd id="aus-titel"></dd>
+            <dt>2. Anzahl Katzenkarten</dt><dd id="aus-anzahl-katzen"></dd>
+            <dt>3. Anzahl Links in der Navigation</dt><dd id="aus-anzahl-links"></dd>
+            <dt>4. Text des ersten Absatzes in main</dt><dd id="aus-erster-absatz"></dd>
+            <dt>5. Name der letzten Katze</dt><dd id="aus-letzte-katze"></dd>
+            <dt>6. Anzahl reservierte Katzen</dt><dd id="aus-anzahl-reserviert"></dd>
+            <dt>7. Titel der Sektion, in der der Spendenbutton liegt</dt><dd id="aus-sektion-button"></dd>
+            <dt>8. Anzahl Datenzeilen der Tabelle</dt><dd id="aus-anzahl-zeilen"></dd>
+            <dt>9. Hat der Hinweis die Klasse wichtig?</dt><dd id="aus-hinweis-wichtig"></dd>
+            <dt>10. Zweiter Menüpunkt</dt><dd id="aus-zweiter-menupunkt"></dd>
+        </dl>
+    </section>
+</main>
+<footer>
+    <p>© 2026 Katzenauffangstation Moosberg</p>
+</footer>
+</body>
+</html>

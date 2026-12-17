@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Übung 06: Formular, Lösung</title>
+    <link rel="stylesheet" href="../basis.css">
+    <script src="../check.js" defer></script>
+    <script src="loesung.js" defer></script>
+</head>
+<body class="geladen">
+<header>
+    <h1>Katzenauffangstation Moosberg</h1>
+</header>
+<main>
+    <h2>Adoptionsanfrage</h2>
+    <form id="anfrage" novalidate>
+        <label for="name">Name *</label>
+        <input id="name" name="name" type="text">
+
+        <label for="email">E-Mail *</label>
+        <input id="email" name="email" type="email">
+
+        <label for="alter">Alter *</label>
+        <input id="alter" name="alter" type="number">
+
+        <label for="katze">Wunschkatze</label>
+        <select id="katze" name="katze">
+            <option>Mira</option>
+            <option>Felix</option>
+            <option>Luna</option>
+        </select>
+
+        <fieldset>
+            <legend>Wohnsituation *</legend>
+            <label class="inline"><input type="radio" name="wohnen" value="Wohnung"> Wohnung</label>
+            <label class="inline"><input type="radio" name="wohnen" value="Haus mit Garten"> Haus mit Garten</label>
+        </fieldset>
+
+        <label for="nachricht">Nachricht</label>
+        <textarea id="nachricht" name="nachricht" rows="3" maxlength="200"></textarea>
+        <p id="anzahl-zeichen" class="hinweis">0 / 200</p>
+
+        <label class="inline"><input id="agb" name="agb" type="checkbox"> Ich akzeptiere die Vermittlungsbedingungen *</label>
+
+        <p><button type="submit">Anfrage senden</button></p>
+    </form>
+
+    <ul id="fehler" class="fehlerliste"></ul>
+    <p id="zusammenfassung" class="ok"></p>
+</main>
+<footer>
+    <p>© 2026 Katzenauffangstation Moosberg</p>
+</footer>
+</body>
+</html>

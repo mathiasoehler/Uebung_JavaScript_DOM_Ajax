@@ -1,0 +1,12 @@
+{
+  "library": {
+    "name": "Bibliothek der Katzenauffangstation Moosberg",
+    "books": [
+      { "title": "Katzen verstehen", "author": "Vicky Halls", "year": 2004, "isLoaned": true },
+      { "title": "Das grosse Katzenbuch", "author": "Gerd Ludwig", "year": 1998, "isLoaned": false },
+      { "title": "Katzen richtig füttern", "author": "Jürgen Zentek", "year": 2011, "isLoaned": false },
+      { "title": "Catwatching", "author": "Desmond Morris", "year": 1986, "isLoaned": true },
+      { "title": "Streuner und Stubentiger", "author": "Anna Keller", "year": 2019, "isLoaned": false }
+    ]
+  }
+}

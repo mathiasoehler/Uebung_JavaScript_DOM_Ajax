@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Übung 03: Klassen schalten, Lösung</title>
+    <link rel="stylesheet" href="../basis.css">
+    <script src="../check.js" defer></script>
+    <script src="loesung.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>Katzenauffangstation Moosberg</h1>
+</header>
+<main>
+    <div id="banner" class="banner versteckt">Mehrere Katzen warten zurzeit auf ein Zuhause.</div>
+    <p id="hinweis" class="box info">Besuche sind nur nach Voranmeldung möglich.</p>
+
+    <section>
+        <h2>Unsere Katzen</h2>
+        <div class="karten">
+            <article id="karte-mira" class="karte neu">
+                <h3>Mira</h3>
+                <ul class="merkmale"><li>Wohnungskatze</li><li>geimpft</li></ul>
+            </article>
+            <article id="karte-felix" class="karte neu alt kastriert">
+                <h3>Felix</h3>
+                <ul class="merkmale"><li>Freigänger</li><li>geimpft</li></ul>
+                <p id="felix-info"></p>
+            </article>
+            <article id="karte-luna" class="karte reserviert">
+                <h3>Luna</h3>
+                <ul class="merkmale"><li>Freigänger</li><li>jung</li></ul>
+            </article>
+        </div>
+    </section>
+
+    <section>
+        <h2>Spendenziel Dezember</h2>
+        <div class="balken"><div id="spenden-balken" class="fuellung"></div></div>
+    </section>
+</main>
+<footer>
+    <p>© 2026 Katzenauffangstation Moosberg</p>
+</footer>
+</body>
+</html>

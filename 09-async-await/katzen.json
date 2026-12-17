@@ -1,0 +1,12 @@
+{
+  "station": "Katzenauffangstation Moosberg",
+  "stand": "2026-12-15",
+  "katzen": [
+    { "id": 1, "name": "Mira", "alter": 3, "status": "frei", "freigaenger": false },
+    { "id": 2, "name": "Felix", "alter": 7, "status": "reserviert", "freigaenger": true },
+    { "id": 3, "name": "Luna", "alter": 2, "status": "frei", "freigaenger": true },
+    { "id": 4, "name": "Simba", "alter": 5, "status": "vermittelt", "freigaenger": false },
+    { "id": 5, "name": "Nala", "alter": 4, "status": "frei", "freigaenger": false },
+    { "id": 6, "name": "Oskar", "alter": 9, "status": "reserviert", "freigaenger": true }
+  ]
+}

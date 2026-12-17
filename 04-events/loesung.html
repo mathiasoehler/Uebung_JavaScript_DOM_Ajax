@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Übung 04: Events, Lösung</title>
+    <link rel="stylesheet" href="../basis.css">
+    <script src="../check.js" defer></script>
+    <script src="loesung.js" defer></script>
+</head>
+<body class="geladen">
+<header>
+    <h1>Katzenauffangstation Moosberg</h1>
+</header>
+<main>
+    <section>
+        <h2>Besucherzähler</h2>
+        <p>Besuche heute: <output id="zaehler">0</output></p>
+        <p>
+            <button id="zaehler-plus">+1</button>
+            <button id="zaehler-minus" class="sekundaer">−1</button>
+            <button id="stopp" class="sekundaer">Zählen beenden</button>
+        </p>
+    </section>
+
+    <section>
+        <h2>Namensvorschau</h2>
+        <label for="eingabe">Name der Katze</label>
+        <input id="eingabe" type="text" placeholder="Tippen und mit Enter bestätigen">
+        <p>Vorschau: <span id="vorschau"></span></p>
+    </section>
+
+    <section>
+        <h2>Karten auswählen</h2>
+        <div class="karten">
+            <article class="karte"><h3>Mira</h3><p>3 Jahre</p></article>
+            <article class="karte"><h3>Felix</h3><p>7 Jahre</p></article>
+            <article class="karte"><h3>Luna</h3><p>1 Jahr</p></article>
+        </div>
+    </section>
+
+    <section>
+        <h2>Weitere Events</h2>
+        <p>
+            <button id="farbe" class="sekundaer">Dunkel oder hell</button>
+            <button id="einmal" class="sekundaer">Nur einmal zählen</button>
+            <output id="einmal-zaehler">0</output>
+        </p>
+        <p id="doppel" class="box">Doppelklick auf diesen Absatz</p>
+        <p><button id="log-button" class="sekundaer">Protokoll: Maus darüber oder klicken</button></p>
+        <ul id="protokoll"></ul>
+    </section>
+</main>
+<footer>
+    <p>© 2026 Katzenauffangstation Moosberg</p>
+</footer>
+</body>
+</html>

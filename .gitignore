@@ -1,0 +1,5 @@
+# WebStorm-Projektdateien, auch in den Unterordnern
+.idea/
+
+# Persönliches Fehlerprotokoll, bleibt lokal
+/FRAGEN.md
